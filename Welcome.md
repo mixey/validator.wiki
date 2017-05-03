@@ -3,6 +3,13 @@ dependencies {
     compile 'com.github.mixey:validator:1.0'
 }
 ```
+## What is Validator? 
+BindViewValidator annotation allows you to provide for field an extra feature such as validation. BindViewValidator has some settings: 
+* type - Validator type (EMAIL, PASSWORD, PHONE, CHECK, REQUIRED, NUMBER, NAME, CUSTOM).
+* hasLayout - Flag that shows that this field has TextInputLayout and error will output into one.
+* errorMessage - Some validator has a default error message but you can override it.
+* related - String value where you can set a related field. Works with PassowrdValidator only.
+* pattern - Pattern for RegEx. Using for CUSTOM type validation.
 
 ## Usage 
 
