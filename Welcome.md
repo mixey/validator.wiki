@@ -9,16 +9,14 @@ dependencies {
 1) Snippet.xml
 ``` XML
 <android.support.design.widget.TextInputLayout
-	android:id="@+id/layout_organization_name"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content">
 
 	<EditText
-		android:id="@+id/text_organization_name"
+		android:id="@+id/text_field"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:ems="10"
-		android:hint="@string/field_organization_name"
 		android:inputType="textPersonName" />
 </android.support.design.widget.TextInputLayout>
 
@@ -26,7 +24,9 @@ dependencies {
 2) Snippet.java
 ``` Java
 class AnyView {
+
 @BindViewValidator(type = ValidatorType.NUMBER, hasLayout = true)
+@BindView(R.id.text_field)
 EditText textView;
 
 private IBindValidator bindValidator;
