@@ -1,8 +1,3 @@
-```
-dependencies {
-    compile 'com.github.mixey:validator:1.0'
-}
-```
 ## What is Validator? 
 **BindViewValidator** annotation allows you to provide for field an extra feature such as validation. **BindViewValidator** has some settings: 
 * type - Validator type (EMAIL, PASSWORD, PHONE, CHECK, REQUIRED, NUMBER, NAME, CUSTOM).
@@ -53,9 +48,37 @@ private IBindValidator bindValidator;
 }
 ```
 
-## Settings for custom controls 
+## Examples
 ``` Java
 @BindViewValidator(type = ValidatorType.EMAIL, field = "email")
 @BindView(R.id.text_email)
 CustomView fieldView;
+...
+@BindViewValidator(type = ValidatorType.PASSWORD, related = "password2View")
+@BindView(R.id.text_password)
+EditText passwordView;
+
+@BindView(R.id.text_password2)
+EditText password2View;
+...
+
+@BindViewValidator(type = ValidatorType.PHONE)
+@BindView(R.id.text_phone)
+EditText phoneView;
+```
+## How to output a custom error message
+
+
+## How to add in project 
+```
+allprojects {
+  repositories {
+	...
+	maven { url 'https://jitpack.io' }
+	}
+}
+
+dependencies {
+    compile 'com.github.mixey:validator:1.0'
+}
 ```
