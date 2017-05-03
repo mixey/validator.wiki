@@ -53,7 +53,9 @@ private IBindValidator bindValidator;
 }
 ```
 
-
-
-
-
+## Settings for custom controls 
+``` Java
+@BindViewValidator(type = ValidatorType.EMAIL, field = "email")
+@BindView(R.id.text_email)
+CustomView fieldView;
+```
